@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+
+<html>
+    <head>
+
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 90vh;
+                margin: 0;
+                font-family: "Arial"; 
+            }
+    
+            .title {
+                font-size: 70px;
+                font-weight: 900;
+                margin-bottom: 20px;
+            }
+    
+         
+            .title span:nth-child(1) {
+                color: #3A9EB4; 
+            }
+    
+            .title span:nth-child(2) {
+                color: #CE3333; 
+            }
+    
+            .title span:nth-child(3) {
+                color: #E1BF48; 
+            }
+    
+            .title span:nth-child(4) {
+                color: #3A9EB4;
+            }
+    
+            .title span:nth-child(5) {
+                color: #CE3333; 
+            }
+    
+            .title span:nth-child(6) {
+                color: #68B43A;
+            }
+
+        .add-input {
+            width: 200%;
+            max-width: 400px; 
+            padding: 10px;
+            margin-bottom: 30px;
+            background-color: #dadada; 
+            border: none; 
+            border-radius: 20px; 
+            box-sizing: border-box; 
+            font-weight: bold;
+            color: #555; 
+        }
+
+        .add-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .add-button {
+            background-color: transparent;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px 30px; 
+            border-radius: 20px; 
+            color: #8a8a8a;
+            border: 2px solid #8a8a8a; 
+            font-size: 15px;
+            transition: color 0.3s ease, border-color 0.3s ease; /* Add transition for background color and border color change */
+        }
+
+        .add-button:hover {
+            color: #000000; /* Change background color on hover */
+            border-color: #000000; /* Change border color on hover */
+        }
+
+        .back-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .back-button {
+            background-color: transparent;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px 30px; 
+            border-radius: 20px; 
+            color: #020202;
+            border: 2px solid #000000; 
+            font-size: 15px;
+            transition: color 0.3s ease, border-color 0.3s ease; /* Add transition for background color and border color change */
+        }
+
+        .back-button:hover {
+            color: #ff0000; /* Change background color on hover */
+            border-color: #ff0000; /* Change border color on hover */
+        }
+
+        </style>
+
+    </head>
+    <body>
+
+        <h1 class="title"><span>G</span><span>o</span><span>o</span><span>g</span><span>o</span><span>l</span></h1>
+        <form th:action="@{/searchurl}" method="post">
+            <div class="add-container">
+                <input class="add-input" type="text" name="url" placeholder="Url a pesquisar" required>
+                <input class="add-button" type="submit" value="Pesquisar">
+            </div>
+        </form>
+        <div class = "back-container">
+            <button onclick="location.href='/menu'" th:href="@{/menu}" class="back-button">Voltar</button>
+        </div>
+
+    </body>
+
+
+
+
+
+
+
+
+</html>

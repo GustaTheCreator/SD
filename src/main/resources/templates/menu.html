@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/webjars/jquery/jquery.min.js"></script>
+    <script src="/webjars/stomp-websocket/stomp.min.js"></script>
+    <script src="/webjars/sockjs-client/sockjs.min.js"></script>
+    <script src="/app.js"></script>
+    <title>Googol Menu</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+            margin: 0;
+            font-family: "Arial";
+        }
+
+        .title {
+            font-size: 70px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .title span:nth-child(1) {
+            color: #3A9EB4;
+        }
+
+        .title span:nth-child(2) {
+            color: #CE3333;
+        }
+
+        .title span:nth-child(3) {
+            color: #E1BF48;
+        }
+
+        .title span:nth-child(4) {
+            color: #3A9EB4;
+        }
+
+        .title span:nth-child(5) {
+            color: #CE3333;
+        }
+
+        .title span:nth-child(6) {
+            color: #68B43A;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background-color: #dadada;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            position: flex;
+            text-align: center;
+        }
+
+        .sidebar span:nth-child(1) {
+            color: #3A9EB4;
+        }
+
+        .sidebar span:nth-child(2) {
+            color: #CE3333;
+        }
+
+        .sidebar span:nth-child(3) {
+            color: #E1BF48;
+        }
+
+        .sidebar span:nth-child(4) {
+            color: #3A9EB4;
+        }
+
+        .sidebar span:nth-child(5) {
+            color: #CE3333;
+        }
+
+        .sidebar span:nth-child(6) {
+            color: #68B43A;
+        }
+
+        .top10 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+
+    </head>
+    <body>
+        <h1 class="title"><span>G</span><span>o</span><span>o</span><span>g</span><span>o</span><span>l</span></h1>
+        <h2>Menu</h2>
+        <div class="btn-container">
+            <button onclick="location.href='/addurl'" class="button">add url</button>
+            <button onclick="location.href='/searchwords'" class="button">search words</button>
+            <button onclick="location.href='/searchurl'" class="button">search url</button>
+        </div>
+        <div class="sidebar">
+            <h1 class="sidebar-title"><span>S</span><span>t</span><span>a</span><span>t</span><span>u</span><span>s</span></h1>
+            <s>Status</s>
+            <pre id="statusBarrels" class="status"></pre> <!-- Placeholder for status data -->
+            <s>Average Time Response</s>
+            <pre id="avgResponse" class="status"></pre> <!-- Placeholder for average response time data -->
+            <s>Top 10 Searches</s>
+            <pre id="top1" class = "result"></pre>
+            <pre id="top2" class = "result"></pre>
+            <pre id="top3" class = "result"></pre>
+            <pre id="top4" class = "result"></pre>
+            <pre id="top5" class = "result"></pre>
+            <pre id="top6" class = "result"></pre>
+            <pre id="top7" class = "result"></pre>
+            <pre id="top8" class = "result"></pre>
+            <pre id="top9" class = "result"></pre>
+            <pre id="top10" class = "result"></pre>
+        </div>
+
+</body>
+
+</html>
